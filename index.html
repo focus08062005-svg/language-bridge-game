@@ -2,265 +2,742 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>สะพานภาษา | AI Tourist Challenge</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #eef5ff;
-      color: #26364d;
-    }
-    .container {
-      max-width: 760px;
-      margin: 30px auto;
-      padding: 20px;
-    }
-    .panel {
-      background: white;
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: 0 5px 20px #cbd8e8;
-    }
-    h1 { color: #3269a8; text-align: center; }
-    .subtitle { text-align: center; color: #64748b; }
-    .mission {
-      background: #e5f1ff;
-      padding: 16px;
-      border-radius: 14px;
-      margin: 20px 0;
-      line-height: 1.7;
-    }
-    #chat {
-      min-height: 180px;
-      max-height: 350px;
-      overflow-y: auto;
-      padding: 12px;
-      background: #f8fafc;
-      border-radius: 14px;
-      margin: 15px 0;
-    }
-    .message {
-      padding: 12px 15px;
-      border-radius: 14px;
-      margin: 10px 0;
-      line-height: 1.6;
-      max-width: 90%;
-      white-space: pre-wrap;
-    }
-    .tourist {
-      background: #e3edff;
-      margin-right: auto;
-    }
-    .student {
-      background: #dff7e9;
-      margin-left: auto;
-    }
-    input {
-      width: 100%;
-      padding: 14px;
-      border: 1px solid #cbd5e1;
-      border-radius: 12px;
-      font-size: 16px;
-      margin: 8px 0;
-    }
-    button {
-      border: none;
-      border-radius: 12px;
-      padding: 13px 18px;
-      margin: 5px 3px;
-      font-size: 15px;
-      cursor: pointer;
-      background: #3979bd;
-      color: white;
-    }
-    button:disabled { opacity: .5; cursor: not-allowed; }
-    .mic { background: #e58b43; }
-    .hint { background: #718096; }
-    .status {
-      text-align: center;
-      color: #64748b;
-      min-height: 24px;
-      margin: 10px;
-    }
-    .controls { text-align: center; }
-    .small { font-size: 13px; color: #64748b; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>สะพานภาษา | AI Tourist Challenge</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#edf5ff;
+  color:#26364d;
+}
+
+.container{
+  max-width:760px;
+  margin:25px auto;
+  padding:16px;
+}
+
+.panel{
+  background:white;
+  border-radius:22px;
+  padding:22px;
+  box-shadow:0 5px 20px #cbd8e8;
+}
+
+h1{
+  color:#3269a8;
+  text-align:center;
+  margin-bottom:5px;
+}
+
+.subtitle{
+  text-align:center;
+  color:#64748b;
+}
+
+.mission{
+  background:#e5f1ff;
+  padding:17px;
+  border-radius:15px;
+  margin:20px 0;
+  line-height:1.8;
+}
+
+#chat{
+  min-height:180px;
+  max-height:380px;
+  overflow-y:auto;
+  padding:12px;
+  background:#f8fafc;
+  border-radius:15px;
+  margin:15px 0;
+}
+
+.message{
+  padding:13px 15px;
+  border-radius:14px;
+  margin:10px 0;
+  line-height:1.7;
+  max-width:92%;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.tourist{
+  background:#e3edff;
+  margin-right:auto;
+}
+
+.student{
+  background:#dff7e9;
+  margin-left:auto;
+}
+
+.hintMessage{
+  background:#fff4d9;
+  border:1px solid #f1d99c;
+  margin-right:auto;
+}
+
+input{
+  width:100%;
+  padding:15px;
+  border:1px solid #cbd5e1;
+  border-radius:12px;
+  font-size:16px;
+  margin:10px 0;
+}
+
+button{
+  border:none;
+  border-radius:12px;
+  padding:13px 15px;
+  margin:4px;
+  font-size:15px;
+  cursor:pointer;
+  background:#3979bd;
+  color:white;
+  font-weight:bold;
+}
+
+button:disabled{
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+.controls{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:5px;
+  margin-top:10px;
+}
+
+.controls button{
+  flex:1 1 135px;
+}
+
+.mic{background:#e58b43}
+.hint{background:#bd9142}
+.audio{background:#477d9f}
+.secondary{background:#718096}
+
+.status{
+  text-align:center;
+  color:#64748b;
+  min-height:25px;
+  margin:12px 0;
+  font-size:14px;
+}
+
+.small{
+  font-size:12px;
+  color:#718096;
+  line-height:1.7;
+}
+
+.hintBox{
+  background:#fff9e9;
+  border-radius:14px;
+  padding:13px;
+  margin-top:12px;
+  display:none;
+  line-height:1.7;
+}
+
+.progress{
+  background:#e8eef5;
+  border-radius:20px;
+  height:8px;
+  overflow:hidden;
+  margin:10px 0;
+}
+
+.progressBar{
+  background:#438bc0;
+  height:100%;
+  width:0%;
+  transition:.3s;
+}
+
+</style>
 </head>
+
 <body>
-  <main class="container">
-    <section class="panel">
-      <h1>🌉 สะพานภาษา</h1>
-      <p class="subtitle">AI Tourist Challenge</p>
 
-      <div class="mission">
-        <strong>ภารกิจที่ 1 : ช่วยเหลือนักท่องเที่ยว</strong>
-        <p>
-          นักท่องเที่ยวเดินทางมาเที่ยวจังหวัดอุบลราชธานี
-          และต้องการสอบถามเส้นทางไปสามพันโบก
-        </p>
-        <p>
-          <strong>นักท่องเที่ยว:</strong>
-          “ขอโทษนะครับ ผมอยากไปเบิ่งป้ายบอกทาง
-          คำว่า เบิ่ง หมายความว่าอะไรครับ?”
-        </p>
-      </div>
+<main class="container">
 
-      <div id="chat" aria-live="polite">
-        <div class="message tourist">
-          สวัสดีครับ ช่วยอธิบายคำว่า “เบิ่ง” ให้ผมหน่อยได้ไหมครับ?
-        </div>
-      </div>
+<section class="panel">
 
-      <input
-        id="answer"
-        type="text"
-        placeholder="พิมพ์คำตอบของนักเรียนที่นี่..."
-        autocomplete="off"
-      >
+<h1>🌉 สะพานภาษา</h1>
+<p class="subtitle">AI TOURIST CHALLENGE</p>
 
-      <div class="controls">
-        <button onclick="send()">ส่งคำตอบ</button>
-        <button class="mic" id="micButton" onclick="listen()">🎤 พูดตอบ</button>
-        <button class="hint" onclick="showHint()">คำใบ้</button>
-      </div>
+<div class="mission">
 
-      <p class="status" id="status">พร้อมเริ่มภารกิจแล้ว!</p>
-      <p class="small">
-        หมายเหตุ: หากใช้ไมโครโฟน กรุณาอนุญาตให้เว็บไซต์เข้าถึงไมโครโฟน
-      </p>
-    </section>
-  </main>
+<strong>☎️ ภารกิจที่ 1 : ช่วยเหลือนักท่องเที่ยว</strong>
 
-  <script>
-    const answerInput = document.getElementById("answer");
-    const chat = document.getElementById("chat");
-    const statusText = document.getElementById("status");
-    const micButton = document.getElementById("micButton");
+<p>
+นักท่องเที่ยวเดินทางมาเที่ยวจังหวัดอุบลราชธานี
+และต้องการสอบถามเกี่ยวกับคำที่ได้ยินจากคนในพื้นที่
+นักเรียนจะต้องช่วยอธิบายความหมายของคำภาษาถิ่น
+ให้เข้าใจ
+</p>
 
-    let recognition = null;
-    let isListening = false;
+<strong>เป้าหมายภารกิจ</strong>
+<p>
+ค้นหาความหมายของคำจากบริบท
+และอธิบายให้เป็นภาษาไทยมาตรฐาน
+</p>
 
-    function addMessage(text, type) {
-      const message = document.createElement("div");
-      message.className = "message " + type;
-      message.textContent = text;
-      chat.appendChild(message);
-      chat.scrollTop = chat.scrollHeight;
-    }
+</div>
 
-    function speak(text) {
-      if (!("speechSynthesis" in window)) return;
+<div>
+<strong>☎️ บทสนทนากับนักท่องเที่ยว</strong>
+<div class="progress">
+<div class="progressBar" id="progressBar"></div>
+</div>
+</div>
 
-      window.speechSynthesis.cancel();
+<div id="chat" aria-live="polite">
 
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = "th-TH";
-      utterance.rate = 0.9;
-      utterance.pitch = 1;
+<div class="message tourist">
+🧳 นักท่องเที่ยว:
 
-      window.speechSynthesis.speak(utterance);
-    }
+สวัสดีครับ ผมกำลังหาทางไปจุดชมวิว มีคนแถวนี้บอกให้ผมไปเบิ่งป้ายตรงทางเข้า แต่ผมไม่ค่อยเข้าใจคำนี้ครับ ช่วยอธิบายให้ผมหน่อยได้ไหมครับ?
+</div>
 
-    function getTouristReply(answer) {
-      const text = answer.toLowerCase();
+</div>
 
-      if (
-        text.includes("ดู") ||
-        text.includes("มอง") ||
-        text.includes("ชม")
-      ) {
-        return "อ๋อ เข้าใจแล้วครับ! คำว่า “เบิ่ง” หมายถึง ดู หรือ มอง ใช่ไหมครับ ขอบคุณที่ช่วยอธิบายนะครับ!";
-      }
+<input
+id="answer"
+type="text"
+placeholder="พิมพ์คำตอบของนักเรียนที่นี่..."
+autocomplete="off"
+>
 
-      if (text.includes("อีสาน") || text.includes("ถิ่น")) {
-        return "น่าสนใจมากครับ! แล้วคำว่า “เบิ่ง” เป็นคำภาษาถิ่นของภาคไหนครับ?";
-      }
+<div class="controls">
 
-      if (text.includes("ไม่รู้") || text.includes("ไม่แน่ใจ")) {
-        return "ไม่เป็นไรครับ ลองคิดจากประโยคที่ผมพูดว่า อยากไปเบิ่งป้ายบอกทางนะครับ ผมอยากทำอะไรกับป้ายครับ?";
-      }
+<button onclick="send()">
+ส่งคำตอบ
+</button>
 
-      return "ขอบคุณครับ ช่วยอธิบายเพิ่มเติมได้ไหมครับว่า คำว่า “เบิ่ง” สามารถใช้แทนคำใดในภาษาไทยมาตรฐานได้บ้าง?";
-    }
+<button class="mic" id="micButton" onclick="listen()">
+🎤 พูดตอบ
+</button>
 
-    function send() {
-      const answer = answerInput.value.trim();
+<button class="hint" onclick="showHint()">
+💡 ขอคำใบ้
+</button>
 
-      if (!answer) {
-        statusText.textContent = "กรุณาพิมพ์หรือพูดคำตอบก่อนนะ";
-        return;
-      }
+</div>
 
-      addMessage(answer, "student");
-      answerInput.value = "";
+<div class="controls">
 
-      const reply = getTouristReply(answer);
+<button class="audio" onclick="replayLast()">
+🔊 ฟังประโยคล่าสุด
+</button>
 
-      setTimeout(() => {
-        addMessage(reply, "tourist");
-        speak(reply);
-        statusText.textContent = "นักท่องเที่ยวตอบกลับแล้ว!";
-      }, 500);
-    }
+<button class="audio" onclick="replayAll()">
+📞 ฟังบทสนทนาทั้งหมด
+</button>
 
-    function showHint() {
-      const hint = "คำใบ้: ลองดูประโยค “ผมอยากไปเบิ่งป้ายบอกทาง” นักท่องเที่ยวต้องการทำอะไรกับป้าย?";
-      addMessage(hint, "tourist");
-      speak(hint);
-    }
+</div>
 
-    function listen() {
-      const SpeechRecognition =
-        window.SpeechRecognition || window.webkitSpeechRecognition;
+<div class="hintBox" id="hintBox"></div>
 
-      if (!SpeechRecognition) {
-        statusText.textContent =
-          "เบราว์เซอร์นี้ยังไม่รองรับการพูด กรุณาใช้ Chrome";
-        return;
-      }
+<p class="status" id="status">
+พร้อมเริ่มภารกิจแล้ว!
+</p>
 
-      if (isListening) return;
+<p class="small">
+หมายเหตุ: นักเรียนสามารถพิมพ์ตอบหรือกดไมโครโฟนเพื่อพูดตอบได้
+หากไมโครโฟนไม่ทำงาน ให้ตรวจสอบสิทธิ์การใช้งานใน Chrome
+</p>
 
-      recognition = new SpeechRecognition();
-      recognition.lang = "th-TH";
-      recognition.continuous = false;
-      recognition.interimResults = false;
+</section>
+</main>
 
-      isListening = true;
-      micButton.disabled = true;
-      statusText.textContent = "กำลังฟัง... พูดคำตอบได้เลย";
+<script>
 
-      recognition.onresult = function(event) {
-        const transcript = event.results[0][0].transcript;
-        answerInput.value = transcript;
-        statusText.textContent = "ได้ยินว่า: " + transcript;
-      };
+// ==============================
+// 1. ตัวแปรหลัก
+// ==============================
 
-      recognition.onerror = function(event) {
-        statusText.textContent =
-          "ไมโครโฟนมีปัญหา: " + event.error;
-      };
+const answerInput = document.getElementById("answer");
+const chat = document.getElementById("chat");
+const statusText = document.getElementById("status");
+const micButton = document.getElementById("micButton");
+const hintBox = document.getElementById("hintBox");
+const progressBar = document.getElementById("progressBar");
 
-      recognition.onend = function() {
-        isListening = false;
-        micButton.disabled = false;
+let recognition = null;
+let isListening = false;
+let isSpeaking = false;
+let hintLevel = 0;
+let speechGeneration = 0;
 
-        if (answerInput.value.trim() !== "") {
-          send();
-        } else {
-          statusText.textContent = "ยังไม่ได้ยินคำตอบ ลองกดไมค์อีกครั้งนะ";
-        }
-      };
+let conversation = [
+{
+  role:"tourist",
+  text:"สวัสดีครับ ผมกำลังหาทางไปจุดชมวิว มีคนแถวนี้บอกให้ผมไปเบิ่งป้ายตรงทางเข้า แต่ผมไม่ค่อยเข้าใจคำนี้ครับ ช่วยอธิบายให้ผมหน่อยได้ไหมครับ?"
+}
+];
 
-      recognition.start();
-    }
+// ==============================
+// 2. แสดงข้อความในแชต
+// ==============================
 
-    answerInput.addEventListener("keydown", function(event) {
-      if (event.key === "Enter") send();
+function addMessage(text,type,save=true){
+
+  const message=document.createElement("div");
+
+  message.className="message "+type;
+  message.textContent=text;
+
+  chat.appendChild(message);
+  chat.scrollTop=chat.scrollHeight;
+
+  if(save){
+    const role=type==="student"?"student":
+      type==="tourist"?"tourist":"hint";
+
+    conversation.push({
+      role:role,
+      text:text
     });
-  </script>
+  }
+
+}
+
+// ==============================
+// 3. ระบบเสียงพูด
+// ==============================
+
+function stopSpeech(){
+
+  speechGeneration++;
+
+  if("speechSynthesis" in window){
+    window.speechSynthesis.cancel();
+  }
+
+  isSpeaking=false;
+}
+
+function speak(text){
+
+  if(!("speechSynthesis" in window)){
+    statusText.textContent="เบราว์เซอร์ไม่รองรับระบบเสียง";
+    return;
+  }
+
+  stopSpeech();
+
+  const generation=speechGeneration;
+
+  const utterance=new SpeechSynthesisUtterance(text);
+
+  utterance.lang="th-TH";
+  utterance.rate=0.95;
+  utterance.pitch=1;
+
+  utterance.onstart=()=>{
+    if(generation===speechGeneration){
+      isSpeaking=true;
+    }
+  };
+
+  utterance.onend=()=>{
+    if(generation===speechGeneration){
+      isSpeaking=false;
+      statusText.textContent="นักท่องเที่ยวพูดจบแล้ว สามารถตอบได้เลย";
+    }
+  };
+
+  utterance.onerror=()=>{
+    if(generation===speechGeneration){
+      isSpeaking=false;
+      statusText.textContent="เสียงพูดขัดข้อง สามารถอ่านบทสนทนาได้";
+    }
+  };
+
+  window.speechSynthesis.speak(utterance);
+
+}
+
+// ==============================
+// 4. ฟังประโยคล่าสุดของนักท่องเที่ยว
+// ==============================
+
+function replayLast(){
+
+  const touristMessages=conversation.filter(
+    item=>item.role==="tourist"
+  );
+
+  if(touristMessages.length===0){
+    statusText.textContent="ยังไม่มีบทสนทนา";
+    return;
+  }
+
+  const latest=touristMessages[touristMessages.length-1];
+
+  speak(latest.text);
+
+}
+
+// ==============================
+// 5. ฟังบทสนทนาทั้งหมด
+// ==============================
+
+function replayAll(){
+
+  stopSpeech();
+
+  const history=conversation.filter(
+    item=>item.role==="tourist"||item.role==="student"
+  );
+
+  if(history.length===0){
+    statusText.textContent="ยังไม่มีบทสนทนา";
+    return;
+  }
+
+  let index=0;
+  const generation=speechGeneration;
+
+  statusText.textContent="กำลังเล่นบทสนทนาทั้งหมด...";
+
+  function playNext(){
+
+    if(generation!==speechGeneration)return;
+
+    if(index>=history.length){
+      isSpeaking=false;
+      statusText.textContent="ฟังบทสนทนาครบแล้ว";
+      return;
+    }
+
+    const item=history[index];
+
+    const speaker=item.role==="tourist"?
+      "นักท่องเที่ยวกล่าวว่า ":
+      "นักเรียนตอบว่า ";
+
+    const utterance=new SpeechSynthesisUtterance(
+      speaker+item.text
+    );
+
+    utterance.lang="th-TH";
+    utterance.rate=0.95;
+
+    utterance.onstart=()=>{
+      if(generation===speechGeneration){
+        isSpeaking=true;
+      }
+    };
+
+    utterance.onend=()=>{
+      if(generation!==speechGeneration)return;
+      index++;
+      playNext();
+    };
+
+    utterance.onerror=()=>{
+      if(generation!==speechGeneration)return;
+      index++;
+      playNext();
+    };
+
+    window.speechSynthesis.speak(utterance);
+
+  }
+
+  playNext();
+
+}
+
+// ==============================
+// 6. ระบบนักท่องเที่ยวจำลอง
+// ==============================
+
+function getTouristReply(answer){
+
+  const text=answer.toLowerCase().trim();
+
+  const correctWords=[
+    "ดู",
+    "มอง",
+    "สังเกต",
+    "เพ่งดู"
+  ];
+
+  const isCorrect=correctWords.some(
+    word=>text.includes(word)
+  );
+
+  if(isCorrect){
+
+    progressBar.style.width="100%";
+
+    return {
+      text:"อ๋อ เข้าใจแล้วครับ ขอบคุณมากนะครับที่ช่วยอธิบายให้ผมเข้าใจ ตอนนี้ผมรู้แล้วว่าควรทำอย่างไร ขอบคุณครับ!",
+      correct:true
+    };
+
+  }
+
+  if(text.includes("อีสาน")||text.includes("ภาคอีสาน")){
+
+    return {
+      text:"ขอบคุณครับ แล้วคำที่ผมพูดนี้มีความหมายว่าอย่างไรในภาษาไทยที่เราใช้ทั่วไปครับ?",
+      correct:false
+    };
+
+  }
+
+  if(text.includes("ไม่รู้")||text.includes("ไม่แน่ใจ")){
+
+    return {
+      text:"ไม่เป็นไรครับ ค่อย ๆ คิดก็ได้ครับ ลองพิจารณาจากสถานการณ์ที่ผมกำลังหาป้ายบอกทางนะครับ",
+      correct:false
+    };
+
+  }
+
+  return {
+    text:"ขอบคุณครับ ผมยังไม่ค่อยเข้าใจเท่าไร ช่วยอธิบายเพิ่มเติมให้ผมฟังอีกนิดได้ไหมครับ?",
+    correct:false
+  };
+
+}
+
+// ==============================
+// 7. ส่งข้อความ
+// ==============================
+
+function send(){
+
+  if(isListening){
+    statusText.textContent="รอให้ระบบรับเสียงเสร็จก่อนนะ";
+    return;
+  }
+
+  const answer=answerInput.value.trim();
+
+  if(!answer){
+    statusText.textContent="กรุณาพิมพ์หรือพูดคำตอบก่อนนะครับ";
+    return;
+  }
+
+  stopSpeech();
+
+  addMessage("👩‍💼 นักเรียน: "+answer,"student");
+
+  answerInput.value="";
+
+  statusText.textContent="กำลังตอบนักท่องเที่ยว...";
+
+  const result=getTouristReply(answer);
+
+  setTimeout(()=>{
+
+    addMessage("🧳 นักท่องเที่ยว: "+result.text,"tourist");
+
+    speak(result.text);
+
+    if(result.correct){
+      statusText.textContent="ผ่านภารกิจแล้ว! 🎉";
+    }
+
+  },500);
+
+}
+
+// ==============================
+// 8. คำใบ้ 3 ระดับ ไม่เฉลย
+// ==============================
+
+const hints=[
+
+"คำใบ้ระดับที่ 1: ลองสังเกตคำที่นักท่องเที่ยวใช้ในประโยคให้ดี คำใดที่อาจมีความหมายไม่เหมือนคำที่เราใช้ทั่วไป?",
+
+"คำใบ้ระดับที่ 2: ลองพิจารณาจากสถานการณ์ นักท่องเที่ยวกำลังหาป้ายบอกทาง และต้องการทำความเข้าใจคำที่คนในพื้นที่พูด",
+
+"คำใบ้ระดับที่ 3: ลองคิดถึงสิ่งที่เราทำเมื่อพบป้ายหรือข้อความที่ต้องการทำความเข้าใจ เราใช้ประสาทสัมผัสส่วนใดในการทำสิ่งนั้น?"
+];
+
+function showHint(){
+
+  if(hintLevel>=3){
+
+    statusText.textContent="ใช้คำใบ้ครบทั้ง 3 ระดับแล้ว ลองคิดหาคำตอบดูนะ";
+    return;
+
+  }
+
+  const text=hints[hintLevel];
+
+  hintLevel++;
+
+  hintBox.style.display="block";
+
+  hintBox.innerHTML="";
+
+  const heading=document.createElement("strong");
+  heading.textContent="💡 คำใบ้ระดับที่ "+hintLevel;
+
+  const paragraph=document.createElement("p");
+  paragraph.textContent=text;
+
+  hintBox.appendChild(heading);
+  hintBox.appendChild(paragraph);
+
+  statusText.textContent=
+    "ใช้คำใบ้แล้ว "+hintLevel+"/3 ระดับ";
+
+}
+
+// ==============================
+// 9. ระบบไมโครโฟน
+// ==============================
+
+function listen(){
+
+  const SpeechRecognition=
+    window.SpeechRecognition||
+    window.webkitSpeechRecognition;
+
+  if(!SpeechRecognition){
+
+    statusText.textContent=
+      "Chrome ไม่รองรับการรู้จำเสียงในขณะนี้ กรุณาพิมพ์ตอบ";
+
+    return;
+
+  }
+
+  if(isListening)return;
+
+  stopSpeech();
+
+  recognition=new SpeechRecognition();
+
+  recognition.lang="th-TH";
+  recognition.continuous=false;
+  recognition.interimResults=false;
+  recognition.maxAlternatives=1;
+
+  isListening=true;
+  micButton.disabled=true;
+
+  let transcript="";
+  let hasError=false;
+
+  statusText.textContent="🎤 กำลังฟัง... พูดคำตอบได้เลย";
+
+  recognition.onresult=function(event){
+
+    if(event.results&&event.results.length>0){
+
+      transcript=event.results[0][0].transcript.trim();
+
+      answerInput.value=transcript;
+
+      statusText.textContent=
+        "ได้ยินว่า: "+transcript;
+
+    }
+
+  };
+
+  recognition.onerror=function(event){
+
+    hasError=true;
+
+    statusText.textContent=
+      event.error==="not-allowed"?
+      "กรุณาอนุญาตให้ Chrome ใช้ไมโครโฟน":
+      "ไม่สามารถรับเสียงได้ กรุณาลองอีกครั้ง";
+
+  };
+
+  recognition.onend=function(){
+
+    isListening=false;
+    micButton.disabled=false;
+
+    if(hasError)return;
+
+    if(transcript){
+
+      answerInput.value=transcript;
+
+      statusText.textContent="รับเสียงแล้ว กำลังส่งคำตอบอัตโนมัติ...";
+
+      setTimeout(()=>{
+        if(!isListening){
+          send();
+        }
+      },700);
+
+    }else{
+
+      statusText.textContent=
+        "ยังไม่ได้ยินคำตอบ ลองกดไมค์อีกครั้งนะ";
+
+    }
+
+  };
+
+  try{
+    recognition.start();
+  }catch(error){
+
+    isListening=false;
+    micButton.disabled=false;
+
+    statusText.textContent="ไม่สามารถเปิดไมโครโฟนได้ กรุณาลองใหม่";
+
+  }
+
+}
+
+// ==============================
+// 10. กด Enter เพื่อส่งข้อความ
+// ==============================
+
+answerInput.addEventListener("keydown",function(event){
+
+  if(event.key==="Enter"){
+    event.preventDefault();
+    send();
+  }
+
+});
+
+// ==============================
+// 11. หยุดเสียงเมื่อออกจากหน้า
+// ==============================
+
+window.addEventListener("beforeunload",function(){
+
+  stopSpeech();
+
+  if(recognition){
+    try{
+      recognition.abort();
+    }catch(error){}
+  }
+
+});
+
+</script>
+
 </body>
 </html>
