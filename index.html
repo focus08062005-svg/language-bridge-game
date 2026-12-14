@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>สะพานภาษา | AI Tourist Challenge</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:#edf5fb;color:#263b50}
+header{background:#d8ebfa;text-align:center;padding:28px 15px;border-radius:0 0 28px 28px}
+h1{font-size:30px;margin:5px;color:#276b9e}
+.sub{color:#52738c}
+main{max-width:520px;margin:20px auto;padding:14px}
+.card{background:white;padding:22px;border-radius:22px;margin-bottom:16px;box-shadow:0 4px 16px #2345}
+button{border:0;border-radius:14px;padding:13px 18px;background:#438bc0;color:white;font-size:16px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}
+.secondary{background:#e7f2fa;color:#28628d}
+input{width:100%;padding:14px;border:1px solid #b8d1e4;border-radius:13px;font-size:16px;margin:10px 0}
+.chat{background:#f0f6fa;padding:13px;border-radius:15px;margin:12px 0;line-height:1.7}
+.me{background:#e0efff}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row button{flex:1}
+.hidden{display:none}
+.small{font-size:13px;color:#71869a}
+</style>
+</head>
+<body>
+<header>
+<div>🌉 🧳 ☎️</div>
+<h1>สะพานภาษา</h1>
+<div class="sub">AI TOURIST CHALLENGE</div>
+<p>ภารกิจศูนย์ช่วยเหลือนักท่องเที่ยว</p>
+</header>
+
+<main>
+<section class="card" id="home">
+<h2>ยินดีต้อนรับ เจ้าหน้าที่คนเก่ง! 🌟</h2>
+<p>วันนี้มีนักท่องเที่ยวโทรมาขอความช่วยเหลือ นักเรียนจะต้องค้นหาคำภาษาถิ่นและช่วยสื่อสารให้เข้าใจ</p>
+<p>📍 ภารกิจทดลอง: นักท่องเที่ยวภาคอีสาน</p>
+<button onclick="startGame()">เริ่มภารกิจ</button>
+</section>
+
+<section class="card hidden" id="game">
+<h3>☎️ สายเรียกเข้าจากภาคอีสาน</h3>
+<div id="chat">
+<div class="chat" id="tourist">🧳 นักท่องเที่ยว: สวัสดีครับ ผมอยากไปเที่ยวสามพันโบก แต่ไม่รู้ว่าต้องไปทางไหน ช่วยไปเบิ่งป้ายบอกทางให้หน่อยได้ไหมครับ</div>
+</div>
+<div class="small">ภารกิจ: ค้นหาคำภาษาถิ่นและอธิบายความหมาย</div>
+<input id="answer" placeholder="พิมพ์คำตอบของคุณ..." onkeydown="if(event.key==='Enter')send()">
+<div class="row">
+<button onclick="send()">ส่งคำตอบ</button>
+<button class="secondary" onclick="speakLast()">🔊 ฟังเสียง</button>
+</div>
+<div class="row" style="margin-top:8px">
+<button class="secondary" onclick="listen()">🎤 พูดตอบ</button>
+<button class="secondary" onclick="hint()">💡 ขอคำใบ้</button>
+</div>
+<p class="small" id="status">สามารถพิมพ์ตอบได้ หากไมโครโฟนไม่รองรับ</p>
+<button class="secondary" onclick="location.reload()">ออกจากภารกิจ</button>
+</section>
+
+<section class="card hidden" id="result">
+<h2>🎉 สรุปภารกิจ</h2>
+<p>คำภาษาถิ่น: <b>เบิ่ง</b></p>
+<p>ความหมาย: <b>ดู หรือ มอง</b></p>
+<p>ภาษาไทยมาตรฐาน: <b>ดูป้ายบอกทาง</b></p>
+<p id="feedback"></p>
+<button onclick="location.reload()">กลับหน้าแรก</button>
+</section>
+</main>
+
+<script>
+let step=0;
+let lastText="สวัสดีครับ ผมอยากไปเที่ยวสามพันโบก แต่ไม่รู้ว่าต้องไปทางไหน ช่วยไปเบิ่งป้ายบอกทางให้หน่อยได้ไหมครับ";
+
+function startGame(){
+home.classList.add('hidden');
+game.classList.remove('hidden');
+speak(lastText);
+}
+function addChat(text,cls){
+let el=document.createElement('div');
+el.className='chat '+(cls||'');
+el.textContent=text;
+chat.appendChild(el);
+el.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function send(){
+let box=document.getElementById('answer');
+let v=box.value.trim();
+if(!v)return;
+addChat('👩‍💼 เจ้าหน้าที่: '+v,'me');
+box.value='';
+if(step===0){
+if(v.includes('เบิ่ง')||v.includes('ดู')||v.includes('มอง')){
+step=1;
+lastText='เก่งมากครับ คำว่าเบิ่งหมายถึงดูหรือมอง แล้วถ้าพูดเป็นภาษาไทยมาตรฐานจะพูดว่าอย่างไรครับ';
+}else{
+lastText='ลองสังเกตคำที่ใช้ตอนขอให้ช่วยดูป้ายบอกทางนะครับ คำนั้นเป็นคำที่เราอาจไม่คุ้นเคย';
+}
+}else if(step===1){
+if(v.includes('ดู')||v.includes('มอง')){
+step=2;
+lastText='ถูกต้องครับ ขอบคุณที่ช่วยเหลือนะครับ คุณเป็นเจ้าหน้าที่ที่เก่งมาก!';
+setTimeout(showResult,1500);
+}else{
+lastText='ลองคิดถึงคำที่ใช้แทนการมองสิ่งต่าง ๆ ในภาษาไทยมาตรฐานนะครับ';
+}
+}else{
+lastText='ขอบคุณที่ช่วยเหลือครับ';
+}
+addChat('🧳 นักท่องเที่ยว: '+lastText);
+speak(lastText);
+}
+function hint(){
+lastText='คำใบ้: นักท่องเที่ยวกำลังขอให้ช่วยใช้สายตามองป้ายบอกทาง คำที่ซ่อนอยู่คืออะไรครับ?';
+addChat('💡 คำใบ้: '+lastText);
+speak(lastText);
+}
+function speak(text){
+if('speechSynthesis' in window){
+speechSynthesis.cancel();
+let u=new SpeechSynthesisUtterance(text);
+u.lang='th-TH';
+speechSynthesis.speak(u);
+}
+}
+function speakLast(){speak(lastText)}
+function listen(){
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){
+status.textContent='เบราว์เซอร์นี้ไม่รองรับการรู้จำเสียง กรุณาพิมพ์คำตอบแทน';
+return;
+}
+let r=new SR();
+r.lang='th-TH';
+r.onresult=e=>{
+answer.value=e.results[0][0].transcript;
+status.textContent='รู้จำเสียงแล้ว กรุณาตรวจข้อความก่อนกดส่ง';
+};
+r.onerror=()=>status.textContent='ไม่สามารถรับเสียงได้ กรุณาพิมพ์คำตอบแทน';
+r.start();
+status.textContent='กำลังฟัง... กรุณาพูด';
+}
+function showResult(){
+game.classList.add('hidden');
+result.classList.remove('hidden');
+feedback.textContent='คุณผ่านภารกิจทดลองแล้ว! 🌟';
+}
+</script>
+</body>
+</html>
